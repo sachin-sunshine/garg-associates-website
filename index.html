@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garg Associates – GST & Income Tax Consultancy, New Delhi</title>
+  <meta name="description" content="Garg Associates – Your Trusted Tax & Compliance Partner. Expert GST, Income Tax, and Business Registration services in New Delhi since 2005." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #0f172a; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-15px); }
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .animate-fade-up   { animation: fadeInUp  0.8s ease forwards; }
+    .animate-fade-left { animation: fadeInLeft 0.8s ease forwards; }
+    .animate-fade-right{ animation: fadeInRight 0.8s ease forwards; }
+    .animate-float     { animation: float 4s ease-in-out infinite; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #1e3a8a, #0d9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-text-light {
+      background: linear-gradient(135deg, #60a5fa, #2dd4bf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f766e 100%);
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(13, 148, 136, 0.15);
+    }
+    .tab-active {
+      border-bottom: 3px solid #0d9488;
+      color: #0d9488;
+      font-weight: 700;
+    }
+    .glass-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .teal-gradient {
+      background: linear-gradient(135deg, #0d9488, #0891b2);
+    }
+    .navy-gradient {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+    }
+    .step-line {
+      position: absolute;
+      top: 28px;
+      left: calc(50% + 28px);
+      width: calc(100% - 56px);
+      height: 2px;
+      background: repeating-linear-gradient(90deg, #0d9488 0, #0d9488 6px, transparent 6px, transparent 14px);
+    }
+    .service-card {
+      border-left: 4px solid #0d9488;
+      transition: all 0.3s ease;
+    }
+    .service-card:hover {
+      border-left-color: #1e3a8a;
+      box-shadow: 0 8px 24px rgba(13,148,136,0.12);
+      transform: translateX(4px);
+    }
+    .nav-link {
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: #0d9488;
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .nav-link:hover { color: #0d9488; }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #0d9488; border-radius: 3px; }
+
+    /* mobile menu */
+    .mobile-menu-enter { animation: fadeInUp 0.25s ease forwards; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    /* ─── Visibility Hook ─── */
+    function useVisible(threshold = 0.15) {
+      const ref = useRef(null);
+      const [v, setV] = useState(false);
+      useEffect(() => {
+        const obs = new IntersectionObserver(
+          ([e]) => { if (e.isIntersecting) setV(true); },
+          { threshold }
+        );
+        if (ref.current) obs.observe(ref.current);
+        return () => obs.disconnect();
+      }, []);
+      return [ref, v];
+    }
+
+    /* ─── Animated Counter ─── */
+    function Counter({ to, suf = '', dur = 2000 }) {
+      const [n, setN] = useState(0);
+      const [ref, v] = useVisible();
+      useEffect(() => {
+        if (!v) return;
+        let c = 0;
+        const step = to / (dur / 16);
+        const t = setInterval(() => {
+          c += step;
+          if (c >= to) { setN(to); clearInterval(t); }
+          else setN(Math.floor(c));
+        }, 16);
+        return () => clearInterval(t);
+      }, [v, to, dur]);
+      return <span ref={ref}>{n}{suf}</span>;
+    }
+
+    /* ─── Navbar ─── */
+    function Navbar() {
+      const [scrolled, setScrolled] = useState(false);
+      const [mobileOpen, setMobileOpen] = useState(false);
+
+      useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 60);
+        window.addEventListener('scroll', onScroll);
+        return () => window.removeEventListener('scroll', onScroll);
+      }, []);
+
+      const links = [
+        { label: 'Services',  href: '#services'  },
+        { label: 'Why Us',    href: '#whyus'     },
+        { label: 'Process',   href: '#process'   },
+        { label: 'Contact',   href: '#contact'   },
+      ];
+
+      const navBase = `fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'bg-white shadow-lg border-b border-gray-100' : 'bg-transparent'
+      }`;
+
+      return (
+        <nav className={navBase}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between h-16 md:h-20">
+              {/* Logo */}
+              <a href="#" className="flex items-center gap-2 group">
+                <div className="w-10 h-10 rounded-xl teal-gradient flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                  <span className="text-white font-bold text-lg" style={{fontFamily:'Plus Jakarta Sans'}}>G</span>
+                </div>
+                <div className="flex flex-col leading-tight">
+                  <span className={`font-extrabold text-lg tracking-tight ${scrolled ? 'gradient-text' : 'text-white'}`} style={{fontFamily:'Plus Jakarta Sans'}}>
+                    Garg
+                  </span>
+                  <span className={`text-xs font-semibold tracking-widest uppercase ${scrolled ? 'text-slate-500' : 'text-teal-300'}`}>Associates</span>
+                </div>
+              </a>
+
+              {/* Desktop links */}
+              <div className="hidden md:flex items-center gap-8">
+                {links.map(l => (
+                  <a key={l.label} href={l.href}
+                    className={`nav-link text-sm font-medium ${scrolled ? 'text-slate-700' : 'text-white/90 hover:text-white'}`}>
+                    {l.label}
+                  </a>
+                ))}
+                <a href="#contact"
+                  className="ml-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white teal-gradient shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200">
+                  Free Consultation
+                </a>
+              </div>
+
+              {/* Mobile hamburger */}
+              <button
+                className={`md:hidden p-2 rounded-lg ${scrolled ? 'text-slate-700' : 'text-white'}`}
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label="Toggle menu">
+                <div className="w-6 flex flex-col gap-1.5">
+                  <span className={`block h-0.5 bg-current transition-all duration-300 ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+                  <span className={`block h-0.5 bg-current transition-all duration-300 ${mobileOpen ? 'opacity-0' : ''}`}></span>
+                  <span className={`block h-0.5 bg-current transition-all duration-300 ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+                </div>
+              </button>
+            </div>
+
+            {/* Mobile menu */}
+            {mobileOpen && (
+              <div className="md:hidden bg-white border-t border-gray-100 shadow-xl mobile-menu-enter">
+                <div className="px-4 py-4 flex flex-col gap-3">
+                  {links.map(l => (
+                    <a key={l.label} href={l.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-teal-50 hover:text-teal-700 transition-colors">
+                      {l.label}
+                    </a>
+                  ))}
+                  <a href="#contact" onClick={() => setMobileOpen(false)}
+                    className="mt-1 py-3 rounded-xl text-center font-semibold text-white teal-gradient shadow">
+                    Free Consultation
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+        </nav>
+      );
+    }
+
+    /* ─── Hero ─── */
+    function Hero() {
+      return (
+        <section className="hero-gradient min-h-screen flex items-center relative overflow-hidden pt-20">
+          {/* Background orbs */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-teal-600/20 blur-3xl"></div>
+            <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-blue-700/20 blur-3xl"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-teal-900/10 blur-3xl"></div>
+          </div>
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            {/* Left Content */}
+            <div className="animate-fade-up">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 glass-card rounded-full px-4 py-2 mb-6">
+                <span className="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></span>
+                <span className="text-teal-300 text-xs font-semibold tracking-wider uppercase">Since 2005 · 20+ Years of Excellence</span>
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-4" style={{fontFamily:'Plus Jakarta Sans'}}>
+                Your Trusted<br />
+                <span className="gradient-text-light">Tax &amp; Compliance</span><br />
+                Partner
+              </h1>
+
+              <p className="text-slate-300 text-lg leading-relaxed mb-8 max-w-lg">
+                Hassle-free GST registration, returns, income tax filing, and business registration — handled by qualified CAs and tax professionals. We make compliance simple.
+              </p>
+
+              {/* Trust row */}
+              <div className="flex flex-wrap gap-x-6 gap-y-2 mb-8 text-sm">
+                {['✅ 2500+ Happy Clients', '✅ 20+ Years Experience', '✅ 100% Compliance Rate'].map(t => (
+                  <span key={t} className="text-teal-300 font-medium">{t}</span>
+                ))}
+              </div>
+
+              {/* CTA buttons */}
+              <div className="flex flex-wrap gap-4">
+                <a href="#contact"
+                  className="px-7 py-3.5 rounded-xl font-bold text-white teal-gradient shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
+                  Get Free Consultation
+                </a>
+                <a href="#services"
+                  className="px-7 py-3.5 rounded-xl font-bold text-white glass-card hover:bg-white/20 transition-all duration-200">
+                  Explore Services
+                </a>
+              </div>
+
+              {/* Glass badge */}
+              <div className="mt-10 inline-flex items-center gap-3 glass-card rounded-2xl px-5 py-3">
+                <span className="text-2xl">🏛️</span>
+                <span className="text-white text-sm font-medium">
+                  <span className="text-teal-300 font-bold">GST + Income Tax + Registration</span>
+                  <br /><span className="text-white/70 text-xs">Under One Roof — Complete Tax Solution</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Right — visual panel */}
+            <div className="flex justify-center lg:justify-end animate-float">
+              <div className="relative w-full max-w-sm">
+                {/* Main card */}
+                <div className="glass-card rounded-3xl p-8 text-center shadow-2xl">
+                  <div className="text-6xl mb-4">📊</div>
+                  <div className="text-white font-bold text-xl mb-1">Complete Tax Solutions</div>
+                  <div className="text-teal-300 text-sm mb-6">Expert Guidance at Every Step</div>
+
+                  <div className="grid grid-cols-2 gap-3 mb-6">
+                    {[
+                      { icon: '📋', label: 'GST Services' },
+                      { icon: '💼', label: 'Income Tax' },
+                      { icon: '🏢', label: 'Registration' },
+                      { icon: '📱', label: 'Online Process' },
+                    ].map(item => (
+                      <div key={item.label} className="bg-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors">
+                        <div className="text-2xl mb-1">{item.icon}</div>
+                        <div className="text-white text-xs font-medium">{item.label}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="bg-teal-500/30 rounded-xl p-3">
+                    <div className="text-white text-xs font-semibold mb-1">📍 Office Location</div>
+                    <div className="text-teal-200 text-xs">301, Business Hub, Netaji Subhash Place<br />New Delhi – 110034</div>
+                  </div>
+                </div>
+
+                {/* Floating chips */}
+                <div className="absolute -top-4 -left-4 glass-card rounded-2xl px-4 py-2 shadow-lg">
+                  <div className="text-white text-xs font-bold">⭐ 4.9/5 Rating</div>
+                  <div className="text-teal-300 text-xs">2500+ Clients</div>
+                </div>
+                <div className="absolute -bottom-4 -right-4 glass-card rounded-2xl px-4 py-2 shadow-lg">
+                  <div className="text-white text-xs font-bold">✅ 100% Compliant</div>
+                  <div className="text-teal-300 text-xs">Zero Penalties</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom wave */}
+          <div className="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 80L1440 80L1440 30C1200 80 960 0 720 30C480 60 240 0 0 30L0 80Z" fill="#f0fdfa"/>
+            </svg>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Stats Bar ─── */
+    function StatsBar() {
+      const stats = [
+        { icon: '🏆', label: 'Years of Experience', to: 20, suf: '+' },
+        { icon: '😊', label: 'Happy Clients',        to: 2500, suf: '+' },
+        { icon: '📝', label: 'Returns Filed',         to: 15000, suf: '+' },
+        { icon: '✅', label: 'Compliance Rate',       to: 100, suf: '%' },
+      ];
+      return (
+        <section className="bg-teal-600 py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+              {stats.map((s, i) => (
+                <div key={i} className="group">
+                  <div className="text-3xl mb-2">{s.icon}</div>
+                  <div className="text-4xl lg:text-5xl font-black text-white mb-1" style={{fontFamily:'Plus Jakarta Sans'}}>
+                    <Counter to={s.to} suf={s.suf} />
+                  </div>
+                  <div className="text-teal-100 text-sm font-medium uppercase tracking-wider">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Services ─── */
+    function Services() {
+      const [tab, setTab] = useState('gst');
+      const [ref, v] = useVisible(0.1);
+
+      const tabs = [
+        { id: 'gst',          label: '📋 GST Services' },
+        { id: 'tax',          label: '💼 Income Tax' },
+        { id: 'registration', label: '🏢 Registration' },
+      ];
+
+      const gstServices = [
+        { icon: '✅', title: 'GST Registration',        desc: 'New GSTIN for businesses, freelancers & professionals' },
+        { icon: '📄', title: 'GSTR-1 Filing',           desc: 'Monthly/quarterly outward supply returns filing' },
+        { icon: '📊', title: 'GSTR-3B Filing',          desc: 'Summary return with tax payment for every period' },
+        { icon: '📅', title: 'GSTR-9 Annual Return',    desc: 'Yearly reconciliation return for regular taxpayers' },
+        { icon: '🔍', title: 'GSTR-9C Reconciliation',  desc: 'GST audit reconciliation statement (certified by CA)' },
+        { icon: '💰', title: 'GST Refund',              desc: 'Export refunds, inverted duty, excess cash ledger' },
+        { icon: '🌐', title: 'LUT Filing & E-Way Bill', desc: 'Letter of Undertaking for zero-rated exports & e-waybills' },
+        { icon: '❌', title: 'GST Cancellation',        desc: 'Voluntary & suo moto cancellation of GSTIN' },
+      ];
+
+      const taxServices = [
+        { icon: '👤', title: 'ITR Filing – Individuals',   desc: 'Salaried, freelancer, business income — all ITR forms' },
+        { icon: '🏭', title: 'ITR Filing – Business/Firm', desc: 'Partnership, LLP, Pvt Ltd, proprietorship returns' },
+        { icon: '🌍', title: 'NRI Tax Filing',             desc: 'NRI income, DTAA benefits, foreign asset declaration' },
+        { icon: '📈', title: 'Tax Planning',               desc: 'Legal tax optimization, deductions & investment advisory' },
+        { icon: '🔖', title: 'TDS Returns (24Q/26Q)',      desc: 'Quarterly TDS filing for salary & non-salary payments' },
+        { icon: '⏰', title: 'Advance Tax',                desc: 'Calculation & challan payment in 4 installments' },
+        { icon: '🔔', title: 'IT Notice Handling',         desc: 'Response to 143(1)/148/139(9) notices & appeals' },
+      ];
+
+      const regServices = [
+        { icon: '🏢', title: 'Pvt Ltd Company',      desc: 'Incorporation with MCA, MOA, AOA & DIN/DSC' },
+        { icon: '🤝', title: 'LLP Registration',      desc: 'Limited Liability Partnership formation & LLP agreement' },
+        { icon: '📑', title: 'Partnership Firm',      desc: 'Partnership deed drafting & registration' },
+        { icon: '👤', title: 'Sole Proprietorship',   desc: 'Complete setup with GST + bank account guidance' },
+        { icon: '™️', title: 'Trademark Registration', desc: 'Brand name & logo protection under Trade Marks Act' },
+        { icon: '🏭', title: 'MSME / Udyam',          desc: 'Udyam registration for SME benefits & priority lending' },
+      ];
+
+      const serviceMap = { gst: gstServices, tax: taxServices, registration: regServices };
+
+      return (
+        <section id="services" className="py-20 bg-slate-50">
+          <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className={`text-center mb-12 ${v ? 'animate-fade-up' : 'opacity-0'}`}>
+              <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                Our Services
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4" style={{fontFamily:'Plus Jakarta Sans'}}>
+                Complete <span className="gradient-text">Tax & Compliance</span> Services
+              </h2>
+              <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+                From GST filings to income tax and business setup — we handle it all so you can focus on growing your business.
+              </p>
+            </div>
+
+            {/* Tabs */}
+            <div className="flex justify-center mb-10">
+              <div className="inline-flex bg-white rounded-2xl shadow-sm border border-gray-200 p-1 gap-1">
+                {tabs.map(t => (
+                  <button key={t.id}
+                    onClick={() => setTab(t.id)}
+                    className={`px-4 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                      tab === t.id
+                        ? 'bg-teal-600 text-white shadow-md'
+                        : 'text-slate-600 hover:text-teal-700 hover:bg-teal-50'
+                    }`}>
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Service cards grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {serviceMap[tab].map((s, i) => (
+                <div key={i}
+                  className="service-card bg-white rounded-2xl p-5 shadow-sm"
+                  style={{ animationDelay: `${i * 60}ms` }}>
+                  <div className="w-11 h-11 bg-teal-50 rounded-xl flex items-center justify-center text-2xl mb-4">
+                    {s.icon}
+                  </div>
+                  <h3 className="font-bold text-slate-900 mb-1 text-sm">{s.title}</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="text-center mt-10">
+              <a href="#contact"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white teal-gradient shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
+                Get a Free Quote for Any Service →
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Why Us ─── */
+    function WhyUs() {
+      const [ref, v] = useVisible(0.1);
+
+      const features = [
+        { icon: '⚡', title: 'Fast Turnaround',       desc: '24–48 hour processing for most services. We value your time as much as you do.' },
+        { icon: '🔒', title: '100% Confidential',     desc: 'Your financial data is completely secure. We follow strict data privacy protocols.' },
+        { icon: '👨‍💼', title: 'Expert Team',           desc: 'Qualified CAs and tax professionals with 20+ years of hands-on experience.' },
+        { icon: '📱', title: 'Fully Online Process',  desc: 'Submit documents digitally. No need to visit our office — ever.' },
+        { icon: '💰', title: 'Affordable Pricing',    desc: 'Transparent, flat-fee pricing with zero hidden charges. Know exactly what you pay.' },
+        { icon: '🔔', title: 'Deadline Reminders',    desc: 'We proactively track all due dates and send you reminders so you never miss a filing.' },
+      ];
+
+      return (
+        <section id="whyus" className="py-20 bg-white">
+          <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className={`text-center mb-14 ${v ? 'animate-fade-up' : 'opacity-0'}`}>
+              <span className="inline-block px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                Why Choose Us
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4" style={{fontFamily:'Plus Jakarta Sans'}}>
+                The <span className="gradient-text">Garg Associates</span> Advantage
+              </h2>
+              <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+                Thousands of businesses and individuals trust us for their tax compliance. Here's why.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+              {features.map((f, i) => (
+                <div key={i}
+                  className={`card-hover bg-gradient-to-br from-slate-50 to-teal-50/50 rounded-2xl p-7 border border-slate-100 ${v ? 'animate-fade-up' : 'opacity-0'}`}
+                  style={{ animationDelay: `${i * 100}ms` }}>
+                  <div className="w-14 h-14 rounded-2xl teal-gradient flex items-center justify-center text-2xl mb-5 shadow-md">
+                    {f.icon}
+                  </div>
+                  <h3 className="font-bold text-slate-900 text-lg mb-2">{f.title}</h3>
+                  <p className="text-slate-500 text-sm leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Process ─── */
+    function Process() {
+      const [ref, v] = useVisible(0.1);
+
+      const steps = [
+        { num: '01', icon: '📞', title: 'Consultation',            desc: 'Free call or chat to understand your requirement' },
+        { num: '02', icon: '📄', title: 'Document Collection',     desc: 'Secure digital submission of required documents' },
+        { num: '03', icon: '⚙️', title: 'Processing',              desc: 'Our experts prepare and verify everything precisely' },
+        { num: '04', icon: '✅', title: 'Review & Filing',          desc: 'You approve — we file with the tax authority' },
+        { num: '05', icon: '📬', title: 'Confirmation & Support',  desc: 'Acknowledgment delivered + ongoing support provided' },
+      ];
+
+      return (
+        <section id="process" className="py-20 bg-teal-50">
+          <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className={`text-center mb-14 ${v ? 'animate-fade-up' : 'opacity-0'}`}>
+              <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                How It Works
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4" style={{fontFamily:'Plus Jakarta Sans'}}>
+                Our Simple <span className="gradient-text">5-Step Process</span>
+              </h2>
+              <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+                Getting your taxes filed has never been easier. From consultation to confirmation — we're with you every step.
+              </p>
+            </div>
+
+            {/* Desktop: horizontal */}
+            <div className="hidden lg:grid grid-cols-5 gap-0 relative">
+              {steps.map((s, i) => (
+                <div key={i} className={`relative flex flex-col items-center text-center px-3 ${v ? 'animate-fade-up' : 'opacity-0'}`}
+                  style={{ animationDelay: `${i * 150}ms` }}>
+                  {/* Connector line */}
+                  {i < steps.length - 1 && (
+                    <div className="absolute top-7 left-[calc(50%+28px)] right-0 h-0.5 z-0"
+                      style={{background:'repeating-linear-gradient(90deg,#0d9488 0,#0d9488 6px,transparent 6px,transparent 14px)'}}>
+                    </div>
+                  )}
+                  <div className="relative z-10 w-14 h-14 rounded-2xl navy-gradient flex items-center justify-center text-2xl shadow-lg mb-4 border-4 border-teal-50">
+                    {s.icon}
+                  </div>
+                  <div className="text-xs font-black text-teal-600 tracking-widest mb-1">STEP {s.num}</div>
+                  <h3 className="font-bold text-slate-900 text-sm mb-2">{s.title}</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Mobile: vertical */}
+            <div className="lg:hidden flex flex-col gap-0">
+              {steps.map((s, i) => (
+                <div key={i} className="flex gap-5 relative">
+                  <div className="flex flex-col items-center">
+                    <div className="w-12 h-12 rounded-2xl navy-gradient flex items-center justify-center text-xl shadow-md flex-shrink-0">
+                      {s.icon}
+                    </div>
+                    {i < steps.length - 1 && (
+                      <div className="w-0.5 flex-1 my-2"
+                        style={{background:'repeating-linear-gradient(180deg,#0d9488 0,#0d9488 6px,transparent 6px,transparent 14px)'}}>
+                      </div>
+                    )}
+                  </div>
+                  <div className={`pb-8 ${v ? 'animate-fade-left' : 'opacity-0'}`} style={{animationDelay:`${i*120}ms`}}>
+                    <div className="text-xs font-black text-teal-600 tracking-widest mb-0.5">STEP {s.num}</div>
+                    <h3 className="font-bold text-slate-900 text-base mb-1">{s.title}</h3>
+                    <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="text-center mt-12">
+              <a href="#contact"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white navy-gradient shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
+                Start Your Journey Today →
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Compliance Calendar ─── */
+    function Calendar() {
+      const [ref, v] = useVisible(0.1);
+
+      const deadlines = [
+        { icon: '📅', title: 'GSTR-3B',       detail: 'Every 20th of the month', tag: 'Monthly' },
+        { icon: '📄', title: 'GSTR-1',         detail: '11th of the following month', tag: 'Monthly' },
+        { icon: '🔖', title: 'TDS Returns',    detail: '15 Jan · 15 Apr · 15 Jul · 15 Oct', tag: 'Quarterly' },
+        { icon: '📊', title: 'ITR Filing',     detail: '31 July (individuals) · 31 Oct (audit cases)', tag: 'Annual' },
+        { icon: '⏰', title: 'Advance Tax',    detail: 'Jun 15 · Sep 15 · Dec 15 · Mar 15', tag: 'Quarterly' },
+        { icon: '📋', title: 'GSTR-9 Annual',  detail: '31st December of following year', tag: 'Annual' },
+      ];
+
+      const tagColor = {
+        Monthly:   'bg-teal-500/20 text-teal-300',
+        Quarterly: 'bg-blue-500/20 text-blue-300',
+        Annual:    'bg-purple-500/20 text-purple-300',
+      };
+
+      return (
+        <section className="py-20" style={{background:'linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%)'}}>
+          <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className={`text-center mb-14 ${v ? 'animate-fade-up' : 'opacity-0'}`}>
+              <span className="inline-block px-4 py-1.5 bg-teal-500/20 text-teal-300 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                Compliance Calendar
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4" style={{fontFamily:'Plus Jakarta Sans'}}>
+                Key GST &amp; Tax <span className="gradient-text-light">Due Dates</span>
+              </h2>
+              <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+                Stay compliant — we track all deadlines for you and send timely reminders before every due date.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+              {deadlines.map((d, i) => (
+                <div key={i}
+                  className={`glass-card rounded-2xl p-6 card-hover ${v ? 'animate-fade-up' : 'opacity-0'}`}
+                  style={{ animationDelay: `${i * 80}ms` }}>
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="text-3xl">{d.icon}</div>
+                    <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${tagColor[d.tag]}`}>{d.tag}</span>
+                  </div>
+                  <h3 className="font-bold text-white text-lg mb-1">{d.title}</h3>
+                  <p className="text-slate-400 text-sm">{d.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* CTA highlight banner */}
+            <div className={`glass-card rounded-3xl p-8 text-center ${v ? 'animate-fade-up' : 'opacity-0'}`}>
+              <div className="text-4xl mb-4">🔔</div>
+              <h3 className="text-white font-black text-2xl mb-2" style={{fontFamily:'Plus Jakarta Sans'}}>
+                Never Miss a Deadline Again
+              </h3>
+              <p className="text-slate-400 mb-6 max-w-xl mx-auto">
+                Our team monitors every compliance deadline and proactively reaches out to clients before the due date. Zero penalties. Zero stress.
+              </p>
+              <a href="#contact"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white teal-gradient shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
+                Get Compliance Reminders →
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Testimonials ─── */
+    function Testimonials() {
+      const [ref, v] = useVisible(0.1);
+
+      const testimonials = [
+        {
+          stars: 5,
+          quote: "Garg Associates has been filing our GST returns for 6 years now. Never a single penalty. The team is super responsive and their portal makes document sharing incredibly easy.",
+          name: "Rajesh Malhotra",
+          role: "Proprietor, Malhotra Traders",
+          location: "Pitampura, Delhi",
+        },
+        {
+          stars: 5,
+          quote: "I was scared about my IT notice, but their team handled everything professionally. They responded to the notice and got a full refund for us within 3 months. Highly recommended!",
+          name: "Priya Sharma",
+          role: "Freelance Designer & Consultant",
+          location: "Rohini, Delhi",
+        },
+        {
+          stars: 5,
+          quote: "From company incorporation to GST registration and monthly filings — Garg Associates has been our one-stop solution. Very affordable and incredibly competent team.",
+          name: "Amit Gupta",
+          role: "Director, TechVenture Pvt Ltd",
+          location: "Saket, Delhi",
+        },
+      ];
+
+      return (
+        <section className="py-20 bg-slate-50">
+          <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className={`text-center mb-14 ${v ? 'animate-fade-up' : 'opacity-0'}`}>
+              <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                Client Stories
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4" style={{fontFamily:'Plus Jakarta Sans'}}>
+                What Our <span className="gradient-text">Clients Say</span>
+              </h2>
+              <p className="text-slate-500 text-lg max-w-xl mx-auto">
+                Trusted by 2500+ businesses and individuals across Delhi NCR.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {testimonials.map((t, i) => (
+                <div key={i}
+                  className={`bg-white rounded-2xl p-7 shadow-sm border-l-4 border-navy-500 card-hover ${v ? 'animate-fade-up' : 'opacity-0'}`}
+                  style={{ borderLeftColor: '#1e3a8a', animationDelay: `${i * 120}ms` }}>
+                  {/* Stars */}
+                  <div className="flex gap-1 mb-4">
+                    {Array.from({ length: t.stars }).map((_, si) => (
+                      <span key={si} className="text-amber-400 text-lg">★</span>
+                    ))}
+                  </div>
+                  {/* Quote mark */}
+                  <div className="text-5xl text-teal-200 font-serif leading-none mb-2">"</div>
+                  <p className="text-slate-600 text-sm leading-relaxed mb-6 italic">{t.quote}</p>
+                  <div className="flex items-center gap-3 border-t border-slate-100 pt-4">
+                    <div className="w-10 h-10 rounded-full teal-gradient flex items-center justify-center text-white font-bold text-sm">
+                      {t.name[0]}
+                    </div>
+                    <div>
+                      <div className="font-bold text-slate-900 text-sm">{t.name}</div>
+                      <div className="text-slate-500 text-xs">{t.role}</div>
+                      <div className="text-teal-600 text-xs">📍 {t.location}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Contact ─── */
+    function Contact() {
+      const [ref, v] = useVisible(0.1);
+      const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', message: '' });
+      const [submitted, setSubmitted] = useState(false);
+      const [loading, setLoading] = useState(false);
+
+      const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value });
+
+      const handleSubmit = e => {
+        e.preventDefault();
+        setLoading(true);
+        setTimeout(() => { setLoading(false); setSubmitted(true); }, 1400);
+      };
+
+      const contactInfo = [
+        { icon: '📍', label: 'Office Address',  value: '301, Business Hub, Netaji Subhash Place,\nNew Delhi – 110034' },
+        { icon: '📞', label: 'Landline',         value: '+91 11 4567 8901' },
+        { icon: '📱', label: 'Mobile',           value: '+91 98118 22222' },
+        { icon: '✉️', label: 'Email',            value: 'info@gargassociates.in' },
+        { icon: '🕐', label: 'Office Hours',     value: 'Monday – Saturday: 9:00 AM – 7:00 PM' },
+      ];
+
+      return (
+        <section id="contact" className="py-20 bg-white">
+          <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className={`text-center mb-14 ${v ? 'animate-fade-up' : 'opacity-0'}`}>
+              <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                Get In Touch
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4" style={{fontFamily:'Plus Jakarta Sans'}}>
+                Book Your <span className="gradient-text">Free Consultation</span>
+              </h2>
+              <p className="text-slate-500 text-lg max-w-xl mx-auto">
+                Talk to our tax experts today. No obligations, no fees for the first consultation.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+              {/* Left: contact info */}
+              <div className={`${v ? 'animate-fade-left' : 'opacity-0'}`}>
+                <div className="bg-gradient-to-br from-slate-900 to-blue-900 rounded-3xl p-8 text-white h-full">
+                  <h3 className="text-2xl font-black mb-2" style={{fontFamily:'Plus Jakarta Sans'}}>Contact Information</h3>
+                  <p className="text-slate-400 text-sm mb-8">Reach us via phone, email, or visit our office in Netaji Subhash Place.</p>
+
+                  <div className="flex flex-col gap-6">
+                    {contactInfo.map((c, i) => (
+                      <div key={i} className="flex items-start gap-4">
+                        <div className="w-10 h-10 bg-teal-500/20 rounded-xl flex items-center justify-center text-xl flex-shrink-0">
+                          {c.icon}
+                        </div>
+                        <div>
+                          <div className="text-teal-400 text-xs font-bold uppercase tracking-wider mb-0.5">{c.label}</div>
+                          <div className="text-white text-sm font-medium whitespace-pre-line">{c.value}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-8 p-4 bg-teal-500/10 rounded-2xl border border-teal-500/20">
+                    <div className="text-teal-300 font-bold text-sm mb-1">🎯 Free First Consultation</div>
+                    <div className="text-slate-400 text-xs">We offer a free 30-minute consultation for new clients. Discuss your requirements without any commitment.</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: form */}
+              <div className={`${v ? 'animate-fade-right' : 'opacity-0'}`}>
+                {submitted ? (
+                  <div className="h-full flex flex-col items-center justify-center text-center py-16 bg-teal-50 rounded-3xl border-2 border-teal-200">
+                    <div className="text-6xl mb-4 animate-float">✅</div>
+                    <h3 className="text-2xl font-black text-slate-900 mb-3" style={{fontFamily:'Plus Jakarta Sans'}}>Message Sent!</h3>
+                    <p className="text-slate-500 mb-6 max-w-sm">
+                      Thank you! Our team will contact you within 24 hours. We look forward to helping you with your tax compliance.
+                    </p>
+                    <button onClick={() => { setSubmitted(false); setForm({ name:'',email:'',phone:'',service:'',message:'' }); }}
+                      className="px-6 py-2.5 rounded-xl font-semibold text-white teal-gradient">
+                      Send Another Message
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="bg-slate-50 rounded-3xl p-8 border border-slate-200">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                      <div>
+                        <label className="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-1.5">Full Name *</label>
+                        <input name="name" value={form.name} onChange={handleChange} required
+                          placeholder="Your Full Name"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" />
+                      </div>
+                      <div>
+                        <label className="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-1.5">Email *</label>
+                        <input name="email" type="email" value={form.email} onChange={handleChange} required
+                          placeholder="your@email.com"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                      <div>
+                        <label className="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-1.5">Phone *</label>
+                        <input name="phone" type="tel" value={form.phone} onChange={handleChange} required
+                          placeholder="+91 XXXXX XXXXX"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" />
+                      </div>
+                      <div>
+                        <label className="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-1.5">Service Required *</label>
+                        <select name="service" value={form.service} onChange={handleChange} required
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                          <option value="">Select a Service</option>
+                          <optgroup label="GST Services">
+                            <option>GST Registration</option>
+                            <option>GST Return Filing</option>
+                            <option>GST Audit / GSTR-9C</option>
+                            <option>GST Refund</option>
+                            <option>LUT / E-Way Bill</option>
+                          </optgroup>
+                          <optgroup label="Income Tax">
+                            <option>ITR Filing – Individual</option>
+                            <option>ITR Filing – Business</option>
+                            <option>NRI Tax Filing</option>
+                            <option>TDS Returns</option>
+                            <option>Tax Planning</option>
+                            <option>IT Notice Handling</option>
+                          </optgroup>
+                          <optgroup label="Registration">
+                            <option>Pvt Ltd / LLP / Partnership</option>
+                            <option>Trademark Registration</option>
+                            <option>MSME / Udyam Registration</option>
+                          </optgroup>
+                          <option>Other / Not Sure</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div className="mb-6">
+                      <label className="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-1.5">Your Message</label>
+                      <textarea name="message" value={form.message} onChange={handleChange}
+                        rows={4} placeholder="Tell us about your requirement or any specific questions..."
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition resize-none">
+                      </textarea>
+                    </div>
+                    <button type="submit" disabled={loading}
+                      className="w-full py-4 rounded-xl font-bold text-white teal-gradient shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                      {loading ? (
+                        <><span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin inline-block"></span> Sending...</>
+                      ) : (
+                        '🚀 Send Free Consultation Request'
+                      )}
+                    </button>
+                    <p className="text-slate-400 text-xs text-center mt-3">We'll respond within 24 hours. Your data is 100% confidential.</p>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ─── Footer ─── */
+    function Footer() {
+      const gstLinks = ['GST Registration','GSTR-1 Filing','GSTR-3B Filing','GST Annual Return','GST Refund','LUT Filing'];
+      const taxLinks  = ['ITR Filing','Tax Planning','TDS Returns','Advance Tax','NRI Tax Filing','IT Notice Handling'];
+      const otherLinks= ['Pvt Ltd Incorporation','LLP Registration','Trademark','MSME / Udyam','PAN / TAN','ROC Compliance'];
+
+      return (
+        <footer style={{background:'#0f172a'}}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+              {/* Brand */}
+              <div>
+                <div className="flex items-center gap-2 mb-5">
+                  <div className="w-10 h-10 rounded-xl teal-gradient flex items-center justify-center shadow">
+                    <span className="text-white font-black text-lg" style={{fontFamily:'Plus Jakarta Sans'}}>G</span>
+                  </div>
+                  <div>
+                    <div className="text-white font-extrabold text-xl" style={{fontFamily:'Plus Jakarta Sans'}}>Garg Associates</div>
+                    <div className="text-teal-400 text-xs tracking-widest">Tax & Compliance Partner</div>
+                  </div>
+                </div>
+                <p className="text-slate-400 text-sm leading-relaxed mb-5">
+                  Your trusted GST and Income Tax consultancy in New Delhi. 20+ years of excellence in tax compliance and business registration.
+                </p>
+                <div className="flex flex-col gap-1.5 text-sm text-slate-400">
+                  <span>📞 +91 11 4567 8901</span>
+                  <span>📱 +91 98118 22222</span>
+                  <span>✉️ info@gargassociates.in</span>
+                </div>
+              </div>
+
+              {/* GST */}
+              <div>
+                <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-slate-700 pb-2">GST Services</h4>
+                <ul className="flex flex-col gap-2">
+                  {gstLinks.map(l => (
+                    <li key={l}>
+                      <a href="#services" className="text-slate-400 text-sm hover:text-teal-400 transition-colors flex items-center gap-1.5">
+                        <span className="w-1 h-1 bg-teal-500 rounded-full inline-block"></span>{l}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Income Tax */}
+              <div>
+                <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-slate-700 pb-2">Income Tax</h4>
+                <ul className="flex flex-col gap-2">
+                  {taxLinks.map(l => (
+                    <li key={l}>
+                      <a href="#services" className="text-slate-400 text-sm hover:text-teal-400 transition-colors flex items-center gap-1.5">
+                        <span className="w-1 h-1 bg-teal-500 rounded-full inline-block"></span>{l}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Registration */}
+              <div>
+                <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-slate-700 pb-2">Registration</h4>
+                <ul className="flex flex-col gap-2">
+                  {otherLinks.map(l => (
+                    <li key={l}>
+                      <a href="#services" className="text-slate-400 text-sm hover:text-teal-400 transition-colors flex items-center gap-1.5">
+                        <span className="w-1 h-1 bg-teal-500 rounded-full inline-block"></span>{l}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Bottom bar */}
+            <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+              <p className="text-slate-500 text-sm text-center sm:text-left">
+                © 2025 Garg Associates. All rights reserved. | GST & Income Tax Consultancy, New Delhi
+              </p>
+              <div className="flex items-center gap-4 text-slate-500 text-xs">
+                <span>Founded 2005</span>
+                <span>·</span>
+                <span className="text-teal-400 font-semibold">20+ Years of Trust</span>
+              </div>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    /* ─── App ─── */
+    function App() {
+      return (
+        <>
+          <Navbar />
+          <Hero />
+          <StatsBar />
+          <Services />
+          <WhyUs />
+          <Process />
+          <Calendar />
+          <Testimonials />
+          <Contact />
+          <Footer />
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
